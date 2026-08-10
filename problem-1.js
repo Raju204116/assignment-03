@@ -45,11 +45,11 @@ Sample Test Cases:
 function studentIntroduction(student) {
 
    if (
-        typeof student !== "object" ||student === null ||
+        typeof student !== "object" || student === null ||
         !Object.hasOwn(student, "name") ||
         !Object.hasOwn(student, "age") ||
         !Object.hasOwn(student, "course")
-    ) {return "Invalid";} 
+      ) return "Invalid";
 
 
   return `My name is ${student.name}. I am ${student.age} years old. I am learning ${student.course}.`;
