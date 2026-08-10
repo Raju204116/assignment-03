@@ -76,26 +76,58 @@ slice() ঠিক কয়টি Element নিচ্ছে?
 Validation সম্পূর্ণ করা হয়েছে কি?
 
 Sample Test Cases
- Input
- Output
-[{name:"Rafi",score:90},{name:"Sadia",score:65},{name:"Karim",score:85},{name:"Nafis",score:75}]
-["RAFI","KARIM","NAFIS"] 
-[{name:"A",score:70},{name:"B",score:71}]
-["A","B"] 
-[]
-Invalid
-"students"
-Invalid
-[{name:"Rafi"}]
-Invalid
-[{name:"Rafi",score:"90"}]
-Invalid
+                    Input                                                   Output
+[{name:"Rafi",score:90},{name:"Sadia",score:65},
+{name:"Karim",score:85},{name:"Nafis",score:75}]                   ["RAFI","KARIM","NAFIS"] 
 
-
-
-
-
-
-
+[{name:"A",score:70},{name:"B",score:71}]                                 ["A","B"] 
+[]                                                                          Invalid
+"students"                                                                  Invalid
+[{name:"Rafi"}]                                                             Invalid
+[{name:"Rafi",score:"90"}]                                                  Invalid
 
 */
+
+
+
+function generateLeaderboard(students) {
+    if (!Array.isArray(students)) {
+        return "Invalid";
+    }
+
+    if (students.length === 0) {
+        return "Invalid";
+    }
+    for (let item of students) {
+        if (!Object.hasOwn(item, "name") ||
+            !Object.hasOwn(item, "score")||
+            typeof item.score !=="number"
+        ) return "Invalid";
+
+    }
+
+    const qualified = students.filter((student) => {
+        return student.score >= 70;
+    });
+
+    const names = qualified.map(({ name }) => {
+        return name.toUpperCase();
+    });
+
+    return names.slice(0, 3);
+}
+
+
+let students = [
+    { name: "Rafi", score: 90 },
+    { name: "Sadia", score: 65 },
+    { name: "Karim", score: 85 },
+    { name: "Nafis", score: 75 }
+]
+
+console.log(generateLeaderboard(students));
+console.log(generateLeaderboard([{ name: "A", score: 70 }, { name: "B", score: 71 }]));
+console.log(generateLeaderboard([]));
+console.log(generateLeaderboard("students"));
+console.log(generateLeaderboard([{ name: "Rafi" }]));
+console.log(generateLeaderboard([{name:"Rafi",score:"90"}] ));

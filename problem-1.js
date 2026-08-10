@@ -44,8 +44,7 @@ Sample Test Cases:
 
 function studentIntroduction(student) {
 
-   if (
-        typeof student !== "object" || student === null ||
+   if (typeof student !== "object" || student === null ||
         !Object.hasOwn(student, "name") ||
         !Object.hasOwn(student, "age") ||
         !Object.hasOwn(student, "course")
