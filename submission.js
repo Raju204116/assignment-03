@@ -113,7 +113,6 @@ function generateLeaderboard(students) {
     const names = qualified.map(({ name }) => {
         return name.toUpperCase();
     });
-
     return names.slice(0, 3);
 }
 
